@@ -100,10 +100,10 @@ task.spawn(function()
 		local mainDoorModel = room:FindFirstChild("Door")
 		local mainDoor = mainDoorModel and mainDoorModel:FindFirstChild("Door")
 		if mainDoor then
-			mainDoor.Material = Enum.Material.Rock
+			mainDoor.Material = Enum.Material.Slate
 			local sign = mainDoor:FindFirstChild("Sign")
 			if sign then
-				sign.Material = Enum.Material.Rock
+				sign.Material = Enum.Material.Slate
 			end
 
 			if mainDoor:FindFirstChild("Open") then mainDoor.Open.SoundId = "rbxassetid://833871080" end
