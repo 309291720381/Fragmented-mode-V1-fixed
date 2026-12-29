@@ -148,8 +148,8 @@ end)
 task.spawn(function()
 	pcall(function()
 		local blueMusic = LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainUI").Initiator.Main_Game.Health.Music.Blue
-		blueMusic.SoundId = ReplaceAudGit("https://github.com/talales/Nhankg-/blob/main/Edited_20260609_155418.mp3?raw=true", "LastGuideRmx")
-		blueMusic.Volume = 1
+		blueMusic.SoundId = ReplaceAudGit("https://github.com/thelostw3r/ScriptsForMyModes/raw/refs/heads/main/LastGuideRmx.mp3", "LastGuideRmx")
+		blueMusic.Volume = 2
 	end)
 
 	pcall(function()
@@ -225,6 +225,10 @@ task.wait(3)
 caption("Credits to Vynixus, Noah, ThatOneRubenGuy(Thanks you so much), and people who made the models")
 end)
 
+---====== Sprint ======---
+task.spawn(function()
+loadstring(game:HttpGet("https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Sprint%20stamina.lua?raw=true"))()
+end)
 ---====== Wait until room is changed ======---
 game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
 
@@ -260,6 +264,7 @@ end)
 task.spawn(function()
 while true do
 task.wait(150)
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
 loadstring(game:HttpGet("https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Greed.lua?raw=true"))()
 end
 end)
@@ -279,10 +284,8 @@ end
 end)
 
 task.spawn(function()
-while true do
 task.wait(107)
 loadstring(game:HttpGet("https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Depth.lua?raw=true"))()
-end
 end)
 
 task.spawn(function()
