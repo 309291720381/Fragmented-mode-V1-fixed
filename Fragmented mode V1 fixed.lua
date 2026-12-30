@@ -212,6 +212,31 @@ task.spawn(function()
 		intro:Destroy()
 	end)
 end)
+---====== Enviorenmental changes ======---
+task.spawn(function()
+local Lighting = game:GetService("Lighting")
+local function applyWarmLight(object)
+	if object:IsA("BasePart") and (object.Name == "LightPart" or object.Name == "Lamp") then
+		local pointLight = object:FindFirstChildOfClass("PointLight") or Instance.new("PointLight")
+		pointLight.Color = Color3.fromRGB(255, 190, 110)
+		pointLight.Brightness = 1.8
+		pointLight.Range = 14
+		pointLight.Shadows = true
+		pointLight.Parent = object
+		object.Material = Enum.Material.Neon
+		object.Transparency = 0.2
+	end
+end
+for _, object in ipairs(workspace:GetDescendants()) do
+	applyWarmLight(object)
+end
+workspace.DescendantAdded:Connect(applyWarmLight)
+local colorCorrection = Lighting:FindFirstChild("GameColor") or Instance.new("ColorCorrectionEffect")
+colorCorrection.Name = "GameColor"
+colorCorrection.Parent = Lighting
+colorCorrection.Contrast = 0.1
+colorCorrection.Saturation = -0.05
+end)
 
 ---====== New light flicker sounds ======---
 task.spawn(function()
@@ -335,4 +360,83 @@ triggerEntity()
 end
 end)
 end
+end)
+
+---====== Admin panel ======---
+task.wait(7)
+require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Admin panel is now active", true)
+task.spawn(function()
+local LINKS = {
+    Dread     = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Dread.lua?raw=true",
+    Rebound   = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Rebound.lua?raw=true",
+    Delusion  = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Delusion%20(AKA%20old%20fallacy).lua?raw=true",
+    Torment   = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Torment.lua?raw=true",
+    Struggle  = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Struggle.lua?raw=true",
+    Noise     = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Noise.lua?raw=true",
+    Hungered  = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Hungered.lua?raw=true",
+    Muddle    = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Muddle.lua?raw=true",
+    Depth     = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Depth.lua?raw=true",
+    Greed     = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Greed.lua?raw=true",
+    Draft     = "https://github.com/firerygames055/Fixing-fragmented-mode-V1/blob/main/Draft.lua?raw=true",
+}
+
+local WHITELIST = {
+    "Sonic_Shadowfx1234",
+    "playitcool91732",
+    "cyroblade_846"
+
+}
+
+local Players = game:GetService("Players")
+local localPlayer = Players.LocalPlayer
+
+local normalized = {}
+for name in pairs(LINKS) do
+    normalized[name:lower()] = name
+end
+
+local whitelistSet = {}
+for _, username in ipairs(WHITELIST) do
+    whitelistSet[username:lower()] = true
+end
+
+local function isAllowed(player)
+    if #WHITELIST == 0 then
+        return true
+    end
+    return whitelistSet[player.Name:lower()] == true
+end
+
+local function spawnEntity(rawName)
+    local key = normalized[rawName:lower()]
+    if not key then
+        return
+    end
+
+    local url = LINKS[key]
+    if not url or url == "" then
+        return
+    end
+
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet(url))()
+    end)
+
+    if not ok then
+        warn(("[DOORS Spawner] %s failed: %s"):format(key, tostring(err)))
+    end
+end
+
+local function onChat(message)
+    local name = message:match("^%s*/spawn%s+(%S+)%s*$")
+    if not name then
+        return
+    end
+    if not isAllowed(localPlayer) then
+        return
+    end
+    spawnEntity(name)
+end
+
+localPlayer.Chatted:Connect(onChat)
 end)
