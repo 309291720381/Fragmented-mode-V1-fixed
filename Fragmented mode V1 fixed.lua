@@ -213,6 +213,18 @@ task.spawn(function()
 	end)
 end)
 
+---====== New light flicker sounds ======---
+task.spawn(function()
+local replicatedStorage = game:GetService("ReplicatedStorage")
+	while task.wait(0.5) do
+		local bulbZap = replicatedStorage.Sounds:FindFirstChild("BulbZap")
+		if bulbZap then
+			bulbZap.SoundId = "rbxassetid://4398878054"
+			bulbZap.Volume = 3
+			bulbZap.RollOffMaxDistance = 150
+		end
+	end
+end)
 ---====== Captions ======---
 task.spawn(function()
 local function caption(text)
